@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Weather App</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <div class="container">
+    <h1 class="app-title">Weather App</h1>
+
+    <div class="search-box">
+      <input type="text" id="cityInput" placeholder="Search city..." onkeydown="if(event.key==='Enter') searchWeather()"/>
+      <button onclick="searchWeather()">Search</button>
+    </div>
+
+    <div id="errorMsg" class="error hidden">City not found. Try: Mumbai, Delhi, Rourkela, London, Tokyo</div>
+
+    <!-- WEATHER CARD -->
+    <div class="weather-card hidden" id="weatherCard">
+      <div class="card-top">
+        <div>
+          <div class="city-name" id="cityName">Mumbai</div>
+          <div class="country" id="countryName">India</div>
+          <div class="date" id="dateText"></div>
+        </div>
+        <div class="weather-icon" id="weatherIcon">⛅</div>
+      </div>
+
+      <div class="temp-section">
+        <span class="temp" id="tempC">28</span>
+        <span class="unit">°C</span>
+        <button class="toggle-unit" onclick="toggleUnit()">Switch to °F</button>
+      </div>
+
+      <div class="condition" id="condition">Partly Cloudy</div>
+
+      <div class="details-grid">
+        <div class="detail">
+          <span class="detail-icon">💧</span>
+          <span class="detail-val" id="humidity">72%</span>
+          <span class="detail-label">Humidity</span>
+        </div>
+        <div class="detail">
+          <span class="detail-icon">💨</span>
+          <span class="detail-val" id="wind">18 km/h</span>
+          <span class="detail-label">Wind</span>
+        </div>
+        <div class="detail">
+          <span class="detail-icon">👁️</span>
+          <span class="detail-val" id="visibility">8 km</span>
+          <span class="detail-label">Visibility</span>
+        </div>
+        <div class="detail">
+          <span class="detail-icon">🌡️</span>
+          <span class="detail-val" id="feelsLike">31°C</span>
+          <span class="detail-label">Feels Like</span>
+        </div>
+      </div>
+
+      <div class="forecast">
+        <h3>5-Day Forecast</h3>
+        <div class="forecast-grid" id="forecastGrid"></div>
+      </div>
+    </div>
+
+    <!-- DEFAULT CITIES -->
+    <div class="quick-cities">
+      <p>Quick search:</p>
+      <div class="city-pills">
+        <button onclick="quickSearch('Mumbai')">Mumbai</button>
+        <button onclick="quickSearch('Delhi')">Delhi</button>
+        <button onclick="quickSearch('Rourkela')">Rourkela</button>
+        <button onclick="quickSearch('London')">London</button>
+        <button onclick="quickSearch('Tokyo')">Tokyo</button>
+        <button onclick="quickSearch('New York')">New York</button>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>Day 10 of 120 · Kishalaya Sarangi · NIT Rourkela</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
